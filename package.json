@@ -1,0 +1,16 @@
+{
+  "name": "js-vault",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "JS Vault – persönliche Inventar-App (eine HTML-Datei, gebaut aus Modulen)",
+  "scripts": {
+    "build": "node build.mjs",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

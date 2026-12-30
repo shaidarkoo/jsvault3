@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src blob: mediastream: data:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://itunes.apple.com https://musicbrainz.org https://openlibrary.org https://api.upcitemdb.com https://api.rawg.io https://media.rawg.io; base-uri 'none'; object-src 'none'; manifest-src 'self'; worker-src 'self'" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="JS-Vault" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="appTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='115 70 270 315'%3E%3Crect x='115' y='70' width='270' height='315' rx='56' fill='%23090A0F'/%3E%3Cdefs%3E%3Cmask id='fvVault'%3E%3Crect x='0' y='0' width='500' height='520' fill='white'/%3E%3Cpath d='M 218 85 H 282 V 93 C 266 93 263 97 263 115 V 275 C 263 328 232 355 190 355 C 160 355 142 338 142 315 C 142 298 153 288 166 288 C 179 288 188 298 188 310 C 188 320 181 327 174 330 C 179 341 190 346 202 346 C 225 346 237 325 237 282 V 115 C 237 97 234 93 218 93 Z' fill='black' stroke='black' stroke-width='14' stroke-linejoin='round'/%3E%3Cpath d='M 308 132 L 311 178 H 304 C 296 150 275 130 245 130 C 216 130 198 147 198 170 C 198 195 220 207 256 221 C 301 238 326 258 326 298 C 326 340 291 368 242 368 C 215 368 192 360 182 356 L 179 306 H 186 C 196 340 218 360 248 360 C 280 360 300 341 300 315 C 300 288 278 275 241 261 C 196 244 172 224 172 185 C 172 146 204 122 248 122 C 272 122 293 128 308 132 Z' fill='black' stroke='black' stroke-width='14' stroke-linejoin='round'/%3E%3C/mask%3E%3Cmask id='fvJCut'%3E%3Crect x='0' y='0' width='500' height='520' fill='white'/%3E%3Cpath d='M 172 185 C 172 224 196 244 241 261 C 278 275 300 288 300 315 L 326 298 C 326 258 301 238 256 221 C 220 207 198 195 198 170 Z' fill='black' stroke='black' stroke-width='10'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23fvVault)' fill='none' stroke='%23F8FAFC'%3E%3Ccircle cx='250' cy='235' r='126' stroke-width='4'/%3E%3Ccircle cx='250' cy='235' r='117' stroke-width='2.5'/%3E%3Ccircle cx='250' cy='235' r='108' stroke-width='8' stroke-dasharray='2.2 6.27'/%3E%3Ccircle cx='250' cy='235' r='99' stroke-width='2.5'/%3E%3Ccircle cx='250' cy='235' r='46' stroke-width='3.5'/%3E%3Cg stroke-width='3.5' stroke-linecap='round'%3E%3Cline x1='180' y1='165' x2='217' y2='202'/%3E%3Cline x1='283' y1='268' x2='320' y2='305'/%3E%3Cline x1='320' y1='165' x2='283' y2='202'/%3E%3Cline x1='217' y1='268' x2='180' y2='305'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23F8FAFC'%3E%3Cpath mask='url(%23fvJCut)' d='M 218 85 H 282 V 93 C 266 93 263 97 263 115 V 275 C 263 328 232 355 190 355 C 160 355 142 338 142 315 C 142 298 153 288 166 288 C 179 288 188 298 188 310 C 188 320 181 327 174 330 C 179 341 190 346 202 346 C 225 346 237 325 237 282 V 115 C 237 97 234 93 218 93 Z'/%3E%3Cpath d='M 308 132 L 311 178 H 304 C 296 150 275 130 245 130 C 216 130 198 147 198 170 C 198 195 220 207 256 221 C 301 238 326 258 326 298 C 326 340 291 368 242 368 C 215 368 192 360 182 356 L 179 306 H 186 C 196 340 218 360 248 360 C 280 360 300 341 300 315 C 300 288 278 275 241 261 C 196 244 172 224 172 185 C 172 146 204 122 248 122 C 272 122 293 128 308 132 Z'/%3E%3Cg fill='%23090A0F' stroke='%23F8FAFC' stroke-width='1.5'%3E%3Cpath d='M 244.5 236 A 6 6 0 1 1 255.5 236 L 257.5 248 H 242.5 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+  <link id="appManifest" rel="manifest" href="data:application/manifest+json,%7B%22id%22%3A%22.%2F%22%2C%22name%22%3A%22JS-Vault%20Inventarsystem%22%2C%22short_name%22%3A%22JS-Vault%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%2309090b%22%2C%22theme_color%22%3A%22%2309090b%22%2C%22orientation%22%3A%22portrait-primary%22%7D" />
+  <title>JS-Vault — PC &amp; Handy-App Inventarsystem</title>
+
+  <!-- Fonts & Dynamic App Favicon -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='115 70 270 315'%3E%3Crect x='115' y='70' width='270' height='315' rx='56' fill='%23090A0F'/%3E%3Cdefs%3E%3Cmask id='fvVault'%3E%3Crect x='0' y='0' width='500' height='520' fill='white'/%3E%3Cpath d='M 218 85 H 282 V 93 C 266 93 263 97 263 115 V 275 C 263 328 232 355 190 355 C 160 355 142 338 142 315 C 142 298 153 288 166 288 C 179 288 188 298 188 310 C 188 320 181 327 174 330 C 179 341 190 346 202 346 C 225 346 237 325 237 282 V 115 C 237 97 234 93 218 93 Z' fill='black' stroke='black' stroke-width='14' stroke-linejoin='round'/%3E%3Cpath d='M 308 132 L 311 178 H 304 C 296 150 275 130 245 130 C 216 130 198 147 198 170 C 198 195 220 207 256 221 C 301 238 326 258 326 298 C 326 340 291 368 242 368 C 215 368 192 360 182 356 L 179 306 H 186 C 196 340 218 360 248 360 C 280 360 300 341 300 315 C 300 288 278 275 241 261 C 196 244 172 224 172 185 C 172 146 204 122 248 122 C 272 122 293 128 308 132 Z' fill='black' stroke='black' stroke-width='14' stroke-linejoin='round'/%3E%3C/mask%3E%3Cmask id='fvJCut'%3E%3Crect x='0' y='0' width='500' height='520' fill='white'/%3E%3Cpath d='M 172 185 C 172 224 196 244 241 261 C 278 275 300 288 300 315 L 326 298 C 326 258 301 238 256 221 C 220 207 198 195 198 170 Z' fill='black' stroke='black' stroke-width='10'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url(%23fvVault)' fill='none' stroke='%23F8FAFC'%3E%3Ccircle cx='250' cy='235' r='126' stroke-width='4'/%3E%3Ccircle cx='250' cy='235' r='117' stroke-width='2.5'/%3E%3Ccircle cx='250' cy='235' r='108' stroke-width='8' stroke-dasharray='2.2 6.27'/%3E%3Ccircle cx='250' cy='235' r='99' stroke-width='2.5'/%3E%3Ccircle cx='250' cy='235' r='46' stroke-width='3.5'/%3E%3Cg stroke-width='3.5' stroke-linecap='round'%3E%3Cline x1='180' y1='165' x2='217' y2='202'/%3E%3Cline x1='283' y1='268' x2='320' y2='305'/%3E%3Cline x1='320' y1='165' x2='283' y2='202'/%3E%3Cline x1='217' y1='268' x2='180' y2='305'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23F8FAFC'%3E%3Cpath mask='url(%23fvJCut)' d='M 218 85 H 282 V 93 C 266 93 263 97 263 115 V 275 C 263 328 232 355 190 355 C 160 355 142 338 142 315 C 142 298 153 288 166 288 C 179 288 188 298 188 310 C 188 320 181 327 174 330 C 179 341 190 346 202 346 C 225 346 237 325 237 282 V 115 C 237 97 234 93 218 93 Z'/%3E%3Cpath d='M 308 132 L 311 178 H 304 C 296 150 275 130 245 130 C 216 130 198 147 198 170 C 198 195 220 207 256 221 C 301 238 326 258 326 298 C 326 340 291 368 242 368 C 215 368 192 360 182 356 L 179 306 H 186 C 196 340 218 360 248 360 C 280 360 300 341 300 315 C 300 288 278 275 241 261 C 196 244 172 224 172 185 C 172 146 204 122 248 122 C 272 122 293 128 308 132 Z'/%3E%3Cg fill='%23090A0F' stroke='%23F8FAFC' stroke-width='1.5'%3E%3Cpath d='M 244.5 236 A 6 6 0 1 1 255.5 236 L 257.5 248 H 242.5 Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- QR-Code & Barcode Libraries -->
+  <!-- @vendor:qrcode -->
+  <!-- @vendor:jsqr -->
+  <!-- @vendor:zxing -->
+
+  <style>
+/* @styles */
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       BANK-TRESOR START-ANIMATION (APP-OVERLAY DAHINTER SICHTBAR)
+       ======================================================================== -->
+  <div id="appBootSplash" class="app-boot-splash" aria-hidden="true">
+    <div class="boot-rainbow-aura"></div>
+    <div class="boot-stage">
+      <div class="boot-vault-door">
+        <span class="boot-hinge top"></span>
+        <span class="boot-hinge bottom"></span>
+        <span class="boot-bolt top"></span>
+        <span class="boot-bolt bottom"></span>
+        <span class="boot-bolt right-top"></span>
+        <span class="boot-bolt right-bottom"></span>
+        <div class="boot-outer-dial"></div>
+        <div class="boot-keyhole-pulse"></div>
+        <div id="bootSplashLogo" class="boot-logo-wheel"></div>
+      </div>
+    </div>
+    <div class="boot-brand-label">JS-VAULT</div>
+    <div class="boot-progress-bar">
+      <div class="boot-progress-fill"></div>
+    </div>
+  </div>
+
+  <div id="vaultWatermarkBg" class="vault-watermark-bg" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       GLOBAL MODE SWITCHER BAR & CLOUD SYNC INDICATOR
+       ======================================================================== -->
+  <header class="mode-switcher-bar">
+    <div class="mode-switcher-inner">
+      <div class="brand-cluster">
+        <div id="brandLogoMount" class="vault-logo" data-action="go-home" title="Zurück zum Startbildschirm"></div>
+        <div class="brand-name" data-action="go-home" style="cursor: pointer;" title="Zurück zum Startbildschirm">
+          JS-Vault
+          <span id="activeModeIndicator" class="brand-tag">PC-MODUS</span>
+        </div>
+        <button type="button" id="globalDrivePill" class="drive-status-pill" data-action="open-drive-settings" title="GitHub Cloud-Sync Status &amp; Einstellungen öffnen">
+          <span class="drive-dot"></span>
+          <span id="globalDrivePillText">Lokal</span>
+        </button>
+      </div>
+
+      <div class="mode-pill-group" role="group" aria-label="Ansicht wechseln">
+        <button type="button" class="mode-pill active" id="btnModeAuto" data-action="set-mode" data-mode="auto">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          Auto
+        </button>
+        <button type="button" class="mode-pill" id="btnModePC" data-action="set-mode" data-mode="pc">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 18h20"/>
+          </svg>
+          PC
+        </button>
+        <button type="button" class="mode-pill" id="btnModeMobile" data-action="set-mode" data-mode="mobile">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+          </svg>
+          Handy
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       WORKSPACE A: PC-MODUS
+       ======================================================================== -->
+  <div id="pcWorkspace">
+    <div id="pcScanBanner" class="scan-banner">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span id="pcScanBannerText" style="font-weight: 500;">QR-Code Filter aktiv:</span>
+        <span id="pcScanBannerCode" class="id-badge">BOX-01</span>
+      </div>
+      <button type="button" class="btn btn-sm" data-action="clear-url-filter">Alle anzeigen</button>
+    </div>
+
+    <div class="pc-header-row">
+      <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+        <div class="pc-nav-tabs">
+          <button type="button" class="pc-nav-tab active" id="pcTabInventoryBtn" data-action="switch-pc-tab" data-tab="inventory">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            </svg>
+            Inventar &amp; Boxen
+          </button>
+          <button type="button" class="pc-nav-tab" id="pcTabSettingsBtn" data-action="switch-pc-tab" data-tab="settings">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+            Einstellungen &amp; Cloud
+          </button>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" id="pcQuickSyncBtn" class="btn btn-sm" style="display: none;" data-action="gist-sync-now" title="Jetzt aus GitHub Cloud aktualisieren">
+          ↻ Sync
+        </button>
+        <button type="button" class="btn" data-action="open-scanner">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+          </svg>
+          QR &amp; Barcode
+        </button>
+        <button type="button" class="btn" data-action="new-box">+ Neue Box</button>
+        <button type="button" class="btn btn-primary" data-action="new-item">+ Artikel erfassen</button>
+      </div>
+    </div>
+
+    <div id="pcInventoryView">
+      <div class="pc-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Artikelpositionen</div>
+          <div class="kpi-val" id="pcKpiPositions">0</div>
+          <div class="kpi-sub" id="pcKpiPositionsSub">0 eingelagert</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Gesamtstückzahl</div>
+          <div class="kpi-val" id="pcKpiQty">0</div>
+          <div class="kpi-sub">Einzelteile gezählt</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Aufbewahrungsboxen</div>
+          <div class="kpi-val" id="pcKpiBoxes">0</div>
+          <div class="kpi-sub">Aktive Lagerbehälter</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verliehen / Aussortieren</div>
+          <div class="kpi-val" id="pcKpiStatusSummary">0 / 0</div>
+          <div class="kpi-sub" id="pcKpiStatusSub">0 verliehen · 0 zum Aussortieren</div>
+        </div>
+      </div>
+
+      <div class="pc-split-layout">
+        <aside class="pc-sidebar">
+          <div class="sidebar-header">
+            <span style="font-weight: 600; font-size: 13px;">Boxen-Übersicht</span>
+            <button type="button" class="btn btn-sm" data-action="sync-box-filter" data-box="">Alle</button>
+          </div>
+          <div id="pcSidebarBoxes" class="sidebar-box-list"></div>
+        </aside>
+
+        <main style="min-width: 0;">
+          <div class="pc-filter-bar">
+            <input type="text" id="pcSearchInput" placeholder="Suche nach ID, Name, Jahr, Notiz oder Box..." />
+            <select id="pcFilterCategory"></select>
+            <select id="pcFilterStatus">
+              <option value="">Alle Status</option>
+              <option value="Eingelagert">Eingelagert</option>
+              <option value="In Benutzung">In Benutzung</option>
+              <option value="Verliehen">Verliehen</option>
+              <option value="Aussortieren">Aussortieren</option>
+            </select>
+            <button type="button" class="btn" data-action="reset-filters">Zurücksetzen</button>
+          </div>
+          <div class="quick-filter-strip" id="pcQuickFilterStrip">
+            <button type="button" class="quick-filter-chip active" data-action="set-quick-filter" data-qf="">Alle</button>
+            <button type="button" class="quick-filter-chip" data-action="set-quick-filter" data-qf="verliehen">Nur Verliehen</button>
+            <button type="button" class="quick-filter-chip" data-action="set-quick-filter" data-qf="no-photo">Ohne Foto</button>
+            <button type="button" class="quick-filter-chip" data-action="set-quick-filter" data-qf="aussortieren">Aussortieren</button>
+          </div>
+          <div id="pcTableContainer"></div>
+        </main>
+      </div>
+    </div>
+
+    <div id="pcSettingsView" style="display: none;">
+      <div id="pcSettingsContainer" class="settings-grid"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       WORKSPACE B: HANDY-APP MODUS
+       ======================================================================== -->
+  <div id="mobileWorkspace">
+    <div class="phone-frame">
+      <div id="mobileWatermarkBg" class="mobile-watermark-bg" aria-hidden="true"></div>
+
+      <div class="mobile-app-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <div id="mobileHeaderLogoMount" style="width: 30px; height: 31px; flex-shrink: 0; cursor: pointer;" data-action="go-home" title="Zurück zum Startbildschirm"></div>
+          <span class="mobile-header-title-text" style="font-weight: 700; font-size: 15px; cursor: pointer;" data-action="go-home">JS-Vault</span>
+          <span id="mobileHeaderBadge" class="id-badge">0 ART</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" id="mobQuickModeBtn" class="btn btn-sm btn-icon mobile-quick-toggle-btn" data-action="toggle-mobile-quick-mode" title="Schnell-Modus (Kompaktliste)">⚡</button>
+          <button type="button" id="mobQuickSyncBtn" class="btn btn-sm btn-icon" style="display: none;" data-action="gist-sync-now" title="Cloud Sync">↻</button>
+          <button type="button" class="btn btn-sm btn-icon" data-action="open-scanner" title="QR &amp; Barcode scannen">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobScanBanner" class="scan-banner" style="margin: 10px 12px 0; border-radius: 10px;">
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span style="font-size: 12px;">Scan:</span>
+          <span id="mobScanBannerCode" class="id-badge">BOX-01</span>
+        </div>
+        <button type="button" class="btn btn-sm" data-action="clear-url-filter">Alle</button>
+      </div>
+
+      <!-- TAB 1: MOBILE INVENTAR -->
+      <div id="mobileTabInventory" class="mobile-app-body">
+        <div class="mobile-kpi-strip">
+          <div class="mobile-kpi-pill">
+            <strong id="mobKpiCount">0</strong>
+            <span>Artikel</span>
+          </div>
+          <div class="mobile-kpi-pill">
+            <strong id="mobKpiQty">0</strong>
+            <span>Stück</span>
+          </div>
+          <div class="mobile-kpi-pill">
+            <strong id="mobKpiBoxes">0</strong>
+            <span>Boxen</span>
+          </div>
+        </div>
+
+        <input type="text" id="mobSearchInput" placeholder="Artikel, Jahr oder Box suchen..." />
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+          <select id="mobFilterBox"></select>
+          <select id="mobFilterCategory"></select>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 6px;">
+          <select id="mobFilterStatus">
+            <option value="">Alle Status</option>
+            <option value="Eingelagert">Eingelagert</option>
+            <option value="In Benutzung">In Benutzung</option>
+            <option value="Verliehen">Verliehen</option>
+            <option value="Aussortieren">Aussortieren</option>
+          </select>
+          <button type="button" class="btn btn-sm" data-action="reset-filters">Reset</button>
+        </div>
+
+        <div class="quick-filter-strip" id="mobQuickFilterStrip" style="margin-bottom: 2px;">
+          <button type="button" class="quick-filter-chip active" data-action="set-quick-filter" data-qf="">Alle</button>
+          <button type="button" class="quick-filter-chip" data-action="set-quick-filter" data-qf="verliehen">Nur Verliehen</button>
+          <button type="button" class="quick-filter-chip" data-action="set-quick-filter" data-qf="no-photo">Ohne Foto</button>
+          <button type="button" class="quick-filter-chip" data-action="set-quick-filter" data-qf="aussortieren">Aussortieren</button>
+        </div>
+
+        <div id="mobileItemsList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+
+      <!-- TAB 2: MOBILE BOXEN -->
+      <div id="mobileTabBoxes" class="mobile-app-body" style="display: none;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <strong style="font-size: 14px;">Aufbewahrungsboxen</strong>
+          <button type="button" class="btn btn-sm btn-primary" data-action="new-box">+ Neue Box</button>
+        </div>
+        <div id="mobileBoxesList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+
+      <!-- TAB 3: MOBILE EINSTELLUNGEN -->
+      <div id="mobileTabSettings" class="mobile-app-body" style="display: none;">
+        <div id="mobileSettingsContainer" style="display: flex; flex-direction: column; gap: 12px;"></div>
+      </div>
+
+      <!-- HANDY BOTTOM NAVIGATION -->
+      <nav class="mobile-bottom-nav" aria-label="Handy Navigation">
+        <button type="button" class="mob-nav-btn active" id="mobNavInventory" data-action="switch-mobile-tab" data-tab="inventory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Inventar
+        </button>
+
+        <button type="button" class="mob-nav-btn" id="mobNavBoxes" data-action="switch-mobile-tab" data-tab="boxes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+          Boxen
+        </button>
+
+        <button type="button" class="mob-nav-btn" data-action="new-item" aria-label="Neuen Artikel erfassen">
+          <div class="mob-nav-fab-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+        </button>
+
+        <button type="button" class="mob-nav-btn" data-action="open-scanner">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+          </svg>
+          Scan
+        </button>
+
+        <button type="button" class="mob-nav-btn" id="mobNavSettings" data-action="switch-mobile-tab" data-tab="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Einstell.
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: ARTIKEL ERFASSEN / BEARBEITEN
+       ======================================================================== -->
+  <div id="itemModal" class="overlay-backdrop">
+    <div class="modal-card">
+      <div id="itemModalWatermark" class="modal-watermark-bg" aria-hidden="true"></div>
+      <div class="modal-header" style="position: relative; z-index: 1;">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span id="itemModalTitle">Neuen Artikel erfassen</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="itemModal">✕</button>
+      </div>
+      <form id="itemForm" style="position: relative; z-index: 1;">
+        <div class="modal-body">
+          <input type="hidden" id="itemEditOldId" />
+          <input type="hidden" id="itemImageData" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="itemIdInput">Artikel-ID *</label>
+              <input type="text" id="itemIdInput" style="font-family: var(--font-mono); text-transform: uppercase;" required />
+            </div>
+
+            <div class="form-group">
+              <label for="itemBoxId">Aufbewahrungsbox *</label>
+              <select id="itemBoxId" required></select>
+            </div>
+
+            <div class="form-group span-2">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; flex-wrap: wrap;">
+                <label for="itemName" style="margin-bottom: 0;">Bezeichnung *</label>
+                <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                  <button type="button" id="btnAutoSyncMeta" class="btn btn-sm btn-emerald" style="display: none;" data-action="auto-sync-item-meta" title="Sucht anhand des Titels automatisch Erscheinungsjahr &amp; Barcode">
+                    ↻ Sync
+                  </button>
+                  <button type="button" class="btn btn-sm btn-blue" data-action="scan-barcode-for-item">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                      <line x1="7" y1="8" x2="7" y2="16"/><line x1="11" y1="8" x2="11" y2="16"/><line x1="15" y1="8" x2="15" y2="16"/><line x1="18" y1="8" x2="18" y2="16"/>
+                    </svg>
+                    Barcode scannen (CD / EAN)
+                  </button>
+                </div>
+              </div>
+              <input type="text" id="itemName" placeholder="z. B. USB-C Dock, Daft Punk – Discovery, Bohrer..." required />
+              <div id="syncCandidatesWrap" style="display: none; margin-top: 8px; background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 8px; padding: 8px; flex-direction: column; gap: 6px;"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="itemCategory">Kategorie *</label>
+              <select id="itemCategory" required></select>
+            </div>
+
+            <div class="form-group">
+              <label for="itemQty">Menge *</label>
+              <input type="number" id="itemQty" min="0" value="1" required />
+            </div>
+
+            <div class="form-group span-2" id="itemReleaseYearGroup" style="display: none;">
+              <label for="itemReleaseYear">Erscheinungsjahr (Vinyl / Spiele)</label>
+              <input type="text" id="itemReleaseYear" inputmode="numeric" maxlength="12" placeholder="z. B. 1984 oder 1997 (Reissue)" />
+            </div>
+
+            <div class="form-group span-2" id="itemDotGroup" style="display: none;">
+              <label for="itemDot">DOT-Nummer (Reifen)</label>
+              <input type="text" id="itemDot" inputmode="text" maxlength="20" autocomplete="off" placeholder="z. B. 2319 (= KW 23 / 2019) oder DOT 4B3X 2319" style="font-family: var(--font-mono);" />
+              <span id="itemDotInfo" style="display: block; font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                Die vierstellige Zahl am Ende des DOT-Codes: Woche + Jahr der Produktion.
+              </span>
+            </div>
+
+            <div class="form-group span-2" id="itemPlatformGroup" style="display: none;">
+              <label for="itemPlatform">Plattform (Spiele)</label>
+              <input type="text" id="itemPlatform" list="itemPlatformList" maxlength="30" placeholder="z. B. PS5, Switch, PC" />
+              <datalist id="itemPlatformList">
+                <option value="PS5"></option><option value="PS4"></option><option value="PS3"></option><option value="PS2"></option>
+                <option value="Xbox Series X|S"></option><option value="Xbox One"></option><option value="Xbox 360"></option>
+                <option value="Switch"></option><option value="Switch 2"></option><option value="Wii U"></option><option value="Wii"></option>
+                <option value="3DS"></option><option value="DS"></option><option value="PC"></option>
+              </datalist>
+              <span style="display: block; font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                Spieledaten: <a href="https://rawg.io" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">RAWG</a>
+              </span>
+            </div>
+
+            <div class="form-group span-2" id="itemJerseyGroup" style="display: none;">
+              <div class="form-grid" style="gap: 10px;">
+                <div class="form-group">
+                  <label for="itemJerseyFlock">Flock (optional)</label>
+                  <input type="text" id="itemJerseyFlock" placeholder="z. B. 24 Onana" />
+                </div>
+                <div class="form-group">
+                  <label for="itemJerseySize">Größe (Trikot)</label>
+                  <input type="text" id="itemJerseySize" placeholder="z. B. XXL, L, M..." style="text-transform: uppercase;" />
+                </div>
+              </div>
+              <span style="display: block; font-size: 11px; color: var(--text-muted); margin-top: 4px;">
+                Format beim Speichern: <strong>Name - Flock - Größe</strong> (ohne Flock: <strong>Name - Größe</strong>)
+              </span>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="itemStatus">Status</label>
+              <select id="itemStatus">
+                <option value="Eingelagert">Eingelagert (in Box)</option>
+                <option value="In Benutzung">In Benutzung</option>
+                <option value="Verliehen">Verliehen</option>
+                <option value="Aussortieren">Aussortieren</option>
+              </select>
+            </div>
+
+            <div class="form-group span-2">
+              <label>Artikel-Foto (bleibt nur in JS-Vault — kein Galerie-Müll)</label>
+              <div class="photo-box-row">
+                <img id="itemFormPhotoImg" class="photo-preview-thumb" style="display: none;" alt="Vorschau" />
+                <div id="itemFormPhotoEmpty" class="photo-preview-thumb" style="display: flex; align-items: center; justify-content: center; color: var(--text-muted);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>
+                  </svg>
+                </div>
+
+                <div style="display: flex; flex-direction: column; gap: 6px; flex: 1;">
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                    <button type="button" class="btn btn-sm btn-blue" data-action="open-camera-overlay">Kamera öffnen</button>
+                    <label class="btn btn-sm" style="margin: 0; cursor: pointer;">
+                      Datei wählen
+                      <input type="file" id="itemDirectFileInput" accept="image/*" style="display: none;" />
+                    </label>
+                    <button type="button" id="btnClearItemPhoto" class="btn btn-sm btn-danger" style="display: none;" data-action="clear-item-photo">Entfernen</button>
+                  </div>
+                  <span style="font-size: 11px; color: var(--text-muted);">Automatisch komprimiert (~20 KB).</span>
+                </div>
+              </div>
+
+              <div id="itemExtraPhotosWrap" style="display: none; margin-top: 8px; padding: 10px; background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); flex-direction: column; gap: 8px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                  <span style="font-size: 12px; font-weight: 500; color: var(--text-secondary);">Weitere Fotos (Rückseite, Flock, Etikett, Details...)</span>
+                  <label class="btn btn-sm btn-blue" style="margin: 0; cursor: pointer;">
+                    + Fotos hinzufügen
+                    <input type="file" id="itemExtraPhotosInput" accept="image/*" multiple style="display: none;" />
+                  </label>
+                </div>
+                <div id="itemExtraPhotosList" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
+              </div>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="itemNotes">Notizen / Details</label>
+              <textarea id="itemNotes" rows="2" placeholder="Seriennummer, Zustand, verliehen an..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content: space-between;">
+          <button type="button" id="btnDeleteItemInModal" class="btn btn-danger" style="display: none;" data-action="delete-item-from-modal">Artikel löschen</button>
+          <div style="display: flex; gap: 8px; margin-left: auto;">
+            <button type="button" class="btn" data-action="close-overlay" data-target="itemModal">Abbrechen</button>
+            <button type="submit" class="btn btn-primary">Artikel speichern</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: BOX ERSTELLEN / BEARBEITEN
+       ======================================================================== -->
+  <div id="boxModal" class="overlay-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span id="boxModalTitle">Neue Aufbewahrungsbox</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="boxModal">✕</button>
+      </div>
+      <form id="boxForm">
+        <div class="modal-body">
+          <input type="hidden" id="boxEditOldId" />
+          <input type="hidden" id="boxColorInput" value="#3b82f6" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="boxIdInput">Box-ID *</label>
+              <input type="text" id="boxIdInput" style="font-family: var(--font-mono); text-transform: uppercase;" required />
+            </div>
+
+            <div class="form-group">
+              <label for="boxLocation">Standort / Lagerort *</label>
+              <input type="text" id="boxLocation" list="locSuggestions" placeholder="z. B. Kellerregal" required />
+              <datalist id="locSuggestions"></datalist>
+            </div>
+
+            <div class="form-group span-2" style="margin-top: -4px;">
+              <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">Schnellauswahl Lagerort:</div>
+              <div id="boxLocationChips" class="loc-chip-strip"></div>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="boxName">Box-Name *</label>
+              <input type="text" id="boxName" placeholder="z. B. Kabel &amp; Adapter" required />
+            </div>
+
+            <div class="form-group span-2">
+              <label for="boxCategorySelect">Oberkategorie der Box (bestimmt automatisch die Box- &amp; Artikelfarbe)</label>
+              <select id="boxCategorySelect"></select>
+            </div>
+
+            <div class="form-group span-2">
+              <label>Box-Farbe (oder eigene Wunschfarbe wählen)</label>
+              <div id="boxColorSwatches" class="color-swatch-grid"></div>
+            </div>
+
+            <div class="form-group span-2">
+              <label for="boxDescription">Beschreibung</label>
+              <textarea id="boxDescription" rows="2" placeholder="Was gehört generell in diese Box?"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-action="close-overlay" data-target="boxModal">Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Box speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: KATEGORIE BEARBEITEN & LAGERORT UMBENENNEN
+       ======================================================================== -->
+  <div id="categoryEditModal" class="overlay-backdrop">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span>Kategorie bearbeiten</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="categoryEditModal">✕</button>
+      </div>
+      <form id="categoryEditForm">
+        <div class="modal-body">
+          <input type="hidden" id="catEditId" />
+          <input type="hidden" id="catEditColor" />
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="form-group">
+              <label for="catEditName">Kategoriename *</label>
+              <input type="text" id="catEditName" required />
+            </div>
+            <div class="form-group">
+              <label for="catEditPrefix">Aktenzeichen-Präfix (z. B. VIN-)</label>
+              <input type="text" id="catEditPrefix" maxlength="10" style="font-family: var(--font-mono); text-transform: uppercase;" />
+            </div>
+            <div class="form-group">
+              <label for="catEditType">Typ (bestimmt die Zusatzfelder)</label>
+              <select id="catEditType">
+                <option value="standard">Standard (keine Zusatzfelder)</option>
+                <option value="vinyl">Schallplatte (Erscheinungsjahr, Sync)</option>
+                <option value="cd">CD (Sync)</option>
+                <option value="game">Spiel (Plattform, Jahr, Spiele-Suche)</option>
+                <option value="tire">Reifen / Räder (DOT-Nummer)</option>
+                <option value="apparel">Kleidung (mehrere Fotos)</option>
+                <option value="jersey">Trikot (Flock, Größe, mehrere Fotos)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Farbe (oder Wunschfarbe wählen)</label>
+              <div id="catEditSwatches" class="color-swatch-grid"></div>
+            </div>
+            <div>
+              <span style="font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px;">Live-Vorschau:</span>
+              <span id="catEditPreviewBadge" class="cat-badge">Vorschau</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-action="close-overlay" data-target="categoryEditModal">Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Änderungen speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="locationEditModal" class="overlay-backdrop">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span>Lagerort umbenennen</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="locationEditModal">✕</button>
+      </div>
+      <form id="locationEditForm">
+        <div class="modal-body">
+          <input type="hidden" id="locEditOldName" />
+          <div style="display: flex; flex-direction: column; gap: 10px;">
+            <p id="locEditInfoText" style="font-size: 12px; color: var(--text-secondary);"></p>
+            <div class="form-group">
+              <label for="locEditNewName">Neuer Lagerort *</label>
+              <input type="text" id="locEditNewName" required />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-action="close-overlay" data-target="locationEditModal">Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Lagerort speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: IN-APP KAMERA, QR-ETIKETT, SCANNER, LIGHTBOX & CONFIRM
+       ======================================================================== -->
+  <div id="cameraOverlay" class="overlay-backdrop overlay-stacked">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span>Artikel-Kamera</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-camera-overlay">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="camera-stage">
+          <video id="liveCameraVideo" autoplay playsinline muted></video>
+          <img id="liveCameraCapturedPreview" style="display: none;" alt="Aufgenommenes Foto" />
+
+          <div id="cameraFallbackOverlay" class="camera-status-overlay" style="display: none;">
+            <p>Direkter Browser-Kamerazugriff wurde blockiert oder es ist keine Webcam verbunden.</p>
+            <label class="btn btn-blue" style="margin: 0; cursor: pointer;">
+              Geräte-Kamera / Datei wählen
+              <input type="file" id="cameraFallbackFileInput" accept="image/*" capture="environment" style="display: none;" />
+            </label>
+          </div>
+        </div>
+
+        <div id="cameraLiveControls" class="camera-controls-bar">
+          <button type="button" class="btn btn-sm" data-action="switch-camera-facing">Kamera drehen</button>
+          <button type="button" class="shutter-btn" data-action="capture-camera-frame" title="Foto auslösen">
+            <span style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #09090b; display: block;"></span>
+          </button>
+          <label class="btn btn-sm" style="margin: 0; cursor: pointer;">
+            Datei
+            <input type="file" id="cameraAltFileInput" accept="image/*" style="display: none;" />
+          </label>
+        </div>
+
+        <div id="cameraReviewControls" class="camera-controls-bar" style="display: none;">
+          <button type="button" class="btn" data-action="retake-camera-frame">Neu aufnehmen</button>
+          <button type="button" class="btn btn-primary" data-action="confirm-camera-frame">Foto übernehmen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="qrLabelModal" class="overlay-backdrop">
+    <div class="modal-card" style="max-width: 470px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span>QR-Etikett &amp; Sticker</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="qrLabelModal">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="display: flex; gap: 6px; background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 4px;">
+          <button type="button" id="btnLabelStyleSticker" class="btn btn-sm btn-primary" style="flex: 1;" data-action="set-label-style" data-style="sticker">Standard-Sticker</button>
+          <button type="button" id="btnLabelStyleTag" class="btn btn-sm" style="flex: 1;" data-action="set-label-style" data-style="tag">Reifen- / Ersatzteil-Tag</button>
+        </div>
+
+        <div id="qrLabelOptionsBar" style="display: none; align-items: center; justify-content: space-between; background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px;">
+          <label for="toggleBoxContentOnSticker" style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-primary); cursor: pointer; margin: 0;">
+            <input type="checkbox" id="toggleBoxContentOnSticker" checked style="width: auto; accent-color: var(--accent);" />
+            Artikel-Inhaltsliste auf Etikett drucken
+          </label>
+        </div>
+
+        <div id="print-label-area" class="printable-label">
+          <div class="label-tag-hole" title="Lochung für Kabelbinder / Schnur"></div>
+          <div class="label-top-row">
+            <div id="qrCodeRenderBox" style="width: 112px; height: 112px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;"></div>
+            <div style="flex: 1; min-width: 0;">
+              <div id="qrTypeTag" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #52525b;">LAGERBOX</div>
+              <div id="qrIdText" class="label-id">BOX-01</div>
+              <div id="qrTitleText" class="label-title">Kabel &amp; Adapter</div>
+              <div id="qrMetaText" class="label-meta">Standort: Regal Arbeitszimmer</div>
+            </div>
+            <div id="qrLabelBrandLogo" class="label-brand-seal" title="JS-Vault"></div>
+          </div>
+          <div id="qrBoxContentsArea" class="label-items-list" style="display: none;"></div>
+        </div>
+
+        <div id="qrUrlBox" style="background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; color: var(--text-secondary); word-break: break-all;"></div>
+      </div>
+      <div class="modal-footer" style="flex-wrap: wrap;">
+        <button type="button" class="btn btn-sm" data-action="copy-qr-link">Link kopieren</button>
+        <button type="button" class="btn btn-sm" data-action="download-qr-png">Als PNG</button>
+        <button type="button" class="btn btn-sm btn-blue" data-action="print-batch-tags" title="Mehrere Reifen- &amp; Ersatzteil-Tags auf eine A4-Seite drucken">A4-Sammeldruck</button>
+        <button type="button" class="btn btn-primary" data-action="print-qr-label">Etikett drucken</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scannerModal" class="overlay-backdrop overlay-stacked">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span id="scannerHeadingText">QR- &amp; Barcode-Scanner</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-scanner">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 12px;">
+        <div id="qrScannerViewport">
+          <video id="qrScannerVideo" autoplay playsinline muted></video>
+          <div class="qr-scan-reticle"></div>
+          <div id="qrScannerFallback" class="camera-status-overlay" style="display: none;">
+            <p id="qrScannerStatusText">Kamera nicht aktiv.</p>
+          </div>
+        </div>
+        <p id="scannerHintText" style="font-size: 12px; color: var(--text-secondary); text-align: center;">
+          Halte einen <strong>QR-Code</strong> oder einen <strong>Strichcode (CD, EAN, UPC, ISBN)</strong> in den Rahmen.
+        </p>
+
+        <div style="display: flex; justify-content: center;">
+          <label class="btn btn-blue btn-sm" style="margin: 0; cursor: pointer; width: 100%;">
+            📸 Barcode / QR-Code als scharfes Foto aufnehmen
+            <input type="file" id="scannerPhotoInput" accept="image/*" capture="environment" style="display: none;" />
+          </label>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+          <label style="font-size: 12px; color: var(--text-secondary); display: block; margin-bottom: 5px;">Oder Barcode / ID direkt eingeben:</label>
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="manualScanInput" placeholder="z. B. 0724384961527 oder BOX-01..." style="font-family: var(--font-mono);" />
+            <button type="button" class="btn btn-primary" data-action="submit-manual-scan">Suchen</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="photoLightboxModal" class="overlay-backdrop">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span id="lightboxTitle">Artikel-Foto</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="photoLightboxModal">✕</button>
+      </div>
+      <div class="modal-body" style="text-align: center; display: flex; flex-direction: column; gap: 10px;">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; background: var(--bg-base); border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; min-height: 220px;">
+          <button type="button" id="lightboxPrevBtn" class="btn btn-icon btn-sm" data-action="lightbox-prev" style="display: none; position: absolute; left: 8px; z-index: 2; background: rgba(9,9,11,0.75);" title="Vorheriges Foto">‹</button>
+          <img id="lightboxImg" style="max-width: 100%; max-height: 380px; object-fit: contain; display: block;" alt="Vollbild" />
+          <button type="button" id="lightboxNextBtn" class="btn btn-icon btn-sm" data-action="lightbox-next" style="display: none; position: absolute; right: 8px; z-index: 2; background: rgba(9,9,11,0.75);" title="Nächstes Foto">›</button>
+          <span id="lightboxCounter" class="id-badge" style="display: none; position: absolute; bottom: 8px; right: 8px; background: rgba(9,9,11,0.82);">1 / 1</span>
+        </div>
+        <div id="lightboxThumbStrip" style="display: none; gap: 8px; overflow-x: auto; padding: 4px 2px; -webkit-overflow-scrolling: touch; justify-content: flex-start;"></div>
+        <p id="lightboxSub" style="font-size: 12px; color: var(--text-secondary); margin: 0;"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="overlay-backdrop overlay-stacked">
+    <div class="modal-card" style="max-width: 400px;">
+      <div class="modal-header">
+        <span class="modal-title">
+          <span class="modal-brand-mini" data-modal-logo></span>
+          <span id="confirmTitle">Bestätigen</span>
+        </span>
+        <button type="button" class="btn btn-icon btn-sm" data-action="close-overlay" data-target="confirmModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="font-size: 13px; color: var(--text-secondary);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" data-action="close-overlay" data-target="confirmModal">Abbrechen</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger">Ja, ausführen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- ========================================================================
+       JAVASCRIPT APPLICATION CORE
+       ======================================================================== -->
+  <script>
+/* @app */
+  </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+
+initApp();
+initMotion();
+registerPwa();
