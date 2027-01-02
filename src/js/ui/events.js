@@ -118,6 +118,11 @@ function bindGlobalEvents() {
         saveStorage();
         if (runtime.currentQrId) openQrLabel(runtime.currentQrType, runtime.currentQrId);
       },
+      'set-label-size': () => {
+        appState.settings.qrLabelSize = normalizeLabelSize(actionEl.dataset.size);
+        saveStorage();
+        if (runtime.currentQrId) openQrLabel(runtime.currentQrType, runtime.currentQrId);
+      },
       'copy-qr-link': () => copyTextToClipboard(runtime.currentQrTargetUrl, 'QR-Scan-Link kopiert'),
       'download-qr-png': () => downloadStickerAsPng(),
       'print-batch-tags': () => printBatchTagsOnA4(),

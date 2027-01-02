@@ -46,6 +46,7 @@ const INITIAL_DEMO_DATA = {
     showBoxColorOnQr: true,
     showBoxContentsOnQr: true,
     qrLabelStyle: 'sticker',
+    qrLabelSize: 's',
     mobileQuickMode: false,
     lastUsedBoxId: '',
     lastUsedCategory: '',

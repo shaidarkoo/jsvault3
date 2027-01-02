@@ -341,3 +341,36 @@ test('Design: KPI-Zahlen landen auf dem echten Wert, Bewegung lässt sich abscha
   assert.deepEqual(r.errors, []);
   await r.close();
 });
+
+test('Etikettengröße: Auswahl, Hinweis, Druckmaß, PNG-Größe und scharfer QR', async () => {
+  const a = await openApp({ width: 1280 });
+  await a.page.click('#pcSidebarBoxes [data-action="open-qr"][data-type="box"]');
+  await a.page.waitForSelector('#qrLabelModal.open');
+  assert.match(await a.page.innerText('#qrLabelSizeHint'), /10,\d cm/, 'Klein ≈ 10,6 cm');
+  const qr = await a.ev(() => { const c = document.querySelector('#qrCodeRenderBox canvas'); return c.width; });
+  assert.equal(qr >= 300, true, 'QR hochauflösend erzeugt');
+  const expectCm = { s: /10,\d cm/, m: /15,\d cm/, l: /21,\d cm.*Querformat/, xl: /26,\d cm.*Querformat/ };
+  const mm = {};
+  for (const size of ['s', 'm', 'l', 'xl']) {
+    await a.page.click(`#btnLabelSize-${size}`);
+    assert.match(await a.page.innerText('#qrLabelSizeHint'), expectCm[size], size);
+    assert.equal(await a.ev(() => appState.settings.qrLabelSize), size);
+    await a.page.emulateMedia({ media: 'print' });
+    mm[size] = await a.ev(() => document.getElementById('print-label-area').getBoundingClientRect().width);
+    await a.page.emulateMedia({ media: 'screen' });
+    const [dl] = await Promise.all([a.page.waitForEvent('download'), a.page.click('[data-action="download-qr-png"]')]);
+    assert.match(dl.suggestedFilename(), new RegExp(`-${size}-`));
+    const file = await dl.path();
+    const buf = readFileSync(file);
+    const w = buf.readUInt32BE(16);
+    assert.equal(w, Math.round(620 * { s: 1, m: 1.5, l: 2, xl: 2.5 }[size]), 'PNG-Breite ' + size);
+  }
+  assert.ok(mm.xl > mm.l && mm.l > mm.m && mm.m > mm.s, 'Druckbreite wächst mit der Größe: ' + JSON.stringify(mm));
+  assert.equal(await a.ev(() => document.getElementById('labelPageStyle').textContent.includes('landscape')), true);
+  await a.page.click('#btnLabelSize-s');
+  await a.page.click('[data-action="set-label-style"][data-style="tag"]');
+  assert.match(await a.page.innerText('#qrLabelSizeHint'), /6,\d cm/);
+  assert.equal(await a.ev(() => document.getElementById('labelPageStyle').textContent.includes('portrait')), true);
+  assert.deepEqual(a.errors, []);
+  await a.close();
+});

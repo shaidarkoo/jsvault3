@@ -1,5 +1,5 @@
 /* JS Vault Service Worker – App-Shell offline, API-Aufrufe nie zwischenspeichern. */
-const CACHE = 'jsvault-3d18fb439a';
+const CACHE = 'jsvault-5cbe9a6483';
 const FONT_CACHE = 'jsvault-fonts-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

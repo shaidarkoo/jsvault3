@@ -707,6 +707,17 @@
           <button type="button" id="btnLabelStyleTag" class="btn btn-sm" style="flex: 1;" data-action="set-label-style" data-style="tag">Reifen- / Ersatzteil-Tag</button>
         </div>
 
+        <div>
+          <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 5px;">Etikettengröße (für größere Boxen)</div>
+          <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 4px;">
+            <button type="button" id="btnLabelSize-s" class="btn btn-sm btn-primary" data-action="set-label-size" data-size="s" style="flex-direction: column; line-height: 1.25; padding-top: 6px; padding-bottom: 6px;"><span>Klein</span><span style="font-size: 10px; opacity: 0.75; font-weight: 400;">1–5 L</span></button>
+            <button type="button" id="btnLabelSize-m" class="btn btn-sm" data-action="set-label-size" data-size="m" style="flex-direction: column; line-height: 1.25; padding-top: 6px; padding-bottom: 6px;"><span>Mittel</span><span style="font-size: 10px; opacity: 0.75; font-weight: 400;">11–22 L</span></button>
+            <button type="button" id="btnLabelSize-l" class="btn btn-sm" data-action="set-label-size" data-size="l" style="flex-direction: column; line-height: 1.25; padding-top: 6px; padding-bottom: 6px;"><span>Groß</span><span style="font-size: 10px; opacity: 0.75; font-weight: 400;">45–65 L</span></button>
+            <button type="button" id="btnLabelSize-xl" class="btn btn-sm" data-action="set-label-size" data-size="xl" style="flex-direction: column; line-height: 1.25; padding-top: 6px; padding-bottom: 6px;"><span>XL</span><span style="font-size: 10px; opacity: 0.75; font-weight: 400;">55–130 L</span></button>
+          </div>
+          <div id="qrLabelSizeHint" style="font-size: 11px; color: var(--text-muted); margin-top: 5px;"></div>
+        </div>
+
         <div id="qrLabelOptionsBar" style="display: none; align-items: center; justify-content: space-between; background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 9px 12px;">
           <label for="toggleBoxContentOnSticker" style="display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-primary); cursor: pointer; margin: 0;">
             <input type="checkbox" id="toggleBoxContentOnSticker" checked style="width: auto; accent-color: var(--accent);" />

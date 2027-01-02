@@ -1,3 +1,46 @@
+const LABEL_SIZES = {
+  s: { scale: 1, name: 'Klein' },
+  m: { scale: 1.5, name: 'Mittel' },
+  l: { scale: 2, name: 'Groß' },
+  xl: { scale: 2.5, name: 'XL' }
+};
+const LABEL_BASE_WIDTH_PX = { sticker: 400, tag: 260 };
+
+function normalizeLabelSize(v) {
+  return Object.prototype.hasOwnProperty.call(LABEL_SIZES, v) ? v : 's';
+}
+
+function getLabelScale() {
+  return LABEL_SIZES[normalizeLabelSize(appState.settings.qrLabelSize)].scale;
+}
+
+/** Breite des gedruckten Etiketts in Zentimetern (CSS-Pixel bei 96 dpi). */
+function getLabelPrintWidthCm(isTag, scale) {
+  return (LABEL_BASE_WIDTH_PX[isTag ? 'tag' : 'sticker'] * scale * 2.54) / 96;
+}
+
+function updateLabelSizeUi(isTag) {
+  const size = normalizeLabelSize(appState.settings.qrLabelSize);
+  Object.keys(LABEL_SIZES).forEach((key) => {
+    document.getElementById('btnLabelSize-' + key)?.classList.toggle('btn-primary', key === size);
+  });
+  const scale = LABEL_SIZES[size].scale;
+  const hint = document.getElementById('qrLabelSizeHint');
+  if (hint) {
+    const w = getLabelPrintWidthCm(isTag, scale).toFixed(1).replace('.', ',');
+    hint.textContent = `Gedruckt ca. ${w} cm breit` + (!isTag && scale >= 2 ? ' · Querformat (A4)' : '');
+  }
+  const labelEl = document.getElementById('print-label-area');
+  if (labelEl) labelEl.style.setProperty('--label-print-zoom', String(scale));
+  let pageStyle = document.getElementById('labelPageStyle');
+  if (!pageStyle) {
+    pageStyle = document.createElement('style');
+    pageStyle.id = 'labelPageStyle';
+    document.head.appendChild(pageStyle);
+  }
+  pageStyle.textContent = '@page { size: A4 ' + (!isTag && scale >= 2 ? 'landscape' : 'portrait') + '; margin: 10mm; }';
+}
+
 function openQrLabel(type, id) {
   runtime.currentQrType = type;
   runtime.currentQrId = id;
@@ -14,6 +57,7 @@ function openQrLabel(type, id) {
   const toggleEl = document.getElementById('toggleBoxContentOnSticker');
 
   labelEl.classList.toggle('label-style-tag', isTag);
+  updateLabelSizeUi(isTag);
   document.getElementById('btnLabelStyleSticker')?.classList.toggle('btn-primary', !isTag);
   document.getElementById('btnLabelStyleTag')?.classList.toggle('btn-primary', isTag);
 
@@ -70,8 +114,8 @@ function openQrLabel(type, id) {
   if (typeof QRCode !== 'undefined') {
     new QRCode(qrBox, {
       text: runtime.currentQrTargetUrl,
-      width: 112,
-      height: 112,
+      width: 336,
+      height: 336,
       colorDark: '#09090b',
       colorLight: '#ffffff',
       correctLevel: QRCode.CorrectLevel.M
@@ -98,19 +142,23 @@ function downloadStickerAsPng() {
   const stripe = document.getElementById('print-label-area').style.getPropertyValue('--label-stripe') || '#09090b';
 
   const canvas = document.createElement('canvas');
-  canvas.width = isTag ? 420 : 620;
-  canvas.height = isTag ? 540 : 280;
+  const px = Math.max(1, getLabelScale());
+  canvas.width = Math.round((isTag ? 420 : 620) * px);
+  canvas.height = Math.round((isTag ? 540 : 280) * px);
   const ctx = canvas.getContext('2d');
+  ctx.scale(px, px);
+  const W = canvas.width / px;
+  const H = canvas.height / px;
 
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillRect(0, 0, W, H);
   ctx.strokeStyle = '#09090b';
   ctx.lineWidth = 6;
-  ctx.strokeRect(3, 3, canvas.width - 6, canvas.height - 6);
+  ctx.strokeRect(3, 3, W - 6, H - 6);
 
   ctx.fillStyle = stripe;
-  if (isTag) ctx.fillRect(0, 0, canvas.width, 18);
-  else ctx.fillRect(0, 0, 16, canvas.height);
+  if (isTag) ctx.fillRect(0, 0, W, 18);
+  else ctx.fillRect(0, 0, 16, H);
 
   ctx.fillStyle = '#09090b';
   if (isTag) {
@@ -118,18 +166,18 @@ function downloadStickerAsPng() {
     ctx.setLineDash([6, 4]);
     ctx.strokeStyle = '#71717a';
     ctx.lineWidth = 3;
-    ctx.arc(canvas.width / 2, 48, 16, 0, Math.PI * 2);
+    ctx.arc(W / 2, 48, 16, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.drawImage(qrCanvas, (canvas.width - 200) / 2, 84, 200, 200);
+    ctx.drawImage(qrCanvas, (W - 200) / 2, 84, 200, 200);
     ctx.textAlign = 'center';
     ctx.font = 'bold 34px monospace';
-    ctx.fillText(idText, canvas.width / 2, 336);
+    ctx.fillText(idText, W / 2, 336);
     ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(titleText.slice(0, 28), canvas.width / 2, 380);
+    ctx.fillText(titleText.slice(0, 28), W / 2, 380);
     ctx.fillStyle = '#3f3f46';
     ctx.font = '18px sans-serif';
-    ctx.fillText(metaText.slice(0, 34), canvas.width / 2, 420);
+    ctx.fillText(metaText.slice(0, 34), W / 2, 420);
   } else {
     ctx.drawImage(qrCanvas, 36, 40, 200, 200);
     ctx.textAlign = 'left';
@@ -143,7 +191,7 @@ function downloadStickerAsPng() {
   }
 
   const link = document.createElement('a');
-  link.download = `js-vault-${isTag ? 'tag' : 'sticker'}-${idText}.png`;
+  link.download = `js-vault-${isTag ? 'tag' : 'sticker'}-${normalizeLabelSize(appState.settings.qrLabelSize)}-${idText}.png`;
   link.href = canvas.toDataURL('image/png');
   link.click();
   showToast('Etikett als PNG gespeichert');
